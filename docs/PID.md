@@ -3,7 +3,7 @@
 ## What is PID?
 Think of **PID** as your robot’s **smart cruise control + automatic brakes**. Without tuning it, your robot either stops short, slides past the target, or drifts off-angle—especially as the battery drains.
 
-We only adjust **two numbers** in `src/pid.cpp`:
+We only adjust **two numbers** in `src/pid_tuning.cpp`:
 * **`kP` (Gas Pedal):** How hard the robot pushes toward the target.
 * **`kD` (Brakes):** How hard the robot slows down right before the target so it stops on a dime without overshooting.
 
