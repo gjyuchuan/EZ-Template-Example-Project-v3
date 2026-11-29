@@ -1,5 +1,13 @@
 # 📡 Smart Claw: Using Distance Sensors in VEX V5 Override
 
+Our robot has a **flex wheel claw** (`clawB` + `spin`) with **two V5 Distance Sensors—one mounted on the left side of the claw (`distLeft`) and one mounted on the right side (`distRight`)**. 
+
+Having a sensor on each side of the flex wheel intake gives us two big advantages:
+* **No missed grabs on crooked pieces:** Whether a Pin or Cup enters the flex wheels slightly to the left or right, whichever sensor sees it first triggers the claw to close.
+* **Alignment feedback:** Comparing the left and right readings tells us if the claw is lined up straight with a game piece or Goal.
+
+---
+
 ## What Do Our Two Distance Sensors Do?
 Our V5 Distance Sensors shoot an invisible laser beam and tell the robot **how many millimeters (mm) away** an object is:
 * **Empty claw:** Reads a big number (`200+ mm`, or `9999` when nothing is in front of it).
