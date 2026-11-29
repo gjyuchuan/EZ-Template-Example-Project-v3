@@ -5,7 +5,7 @@ This guide shows you how to visually map out your **V5RC Override** autonomous r
 ---
 
 ## 1. Set Up PATH.JERRYIO & the Override Field
-1. Open **[://jerryio.com](https://jerryio.com)** in your browser.
+1. Open **[https://path.jerryio.com/](https://path.jerryio.com/)** in your browser.
 2. Click **File > Preferences** (or press `Ctrl + ,`), turn **Enable Experimental Features** ON, and **refresh your browser tab**.
 3. On the right-hand **Configuration** panel:
    * Set **Format** to **Rigid Code Gen**.
