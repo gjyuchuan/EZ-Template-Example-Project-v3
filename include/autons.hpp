@@ -11,3 +11,6 @@ extern void hLeft();
 extern void default_constants();
 extern void pid_tuning_test();
 extern void smart_claw_test();
+extern void auton_right();
+extern void auton_left();
+extern void auton_skills_60s();
