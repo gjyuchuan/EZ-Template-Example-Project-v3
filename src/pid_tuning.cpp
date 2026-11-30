@@ -73,4 +73,15 @@ void pid_tuning_test() {
   // Format: (target_distance, max_speed_out_of_127)
   // chassis.pid_drive_set(24_in, 80);
   // chassis.pid_wait(); // Waits until the drive is completely finished
+
+  // --- TEST C: LEFT SWING TURN ---
+  // Keeps the left side locked/controlled while the right side swings the robot 90 degrees.
+  // Format: (swing_side, target_angle, speed, opposite_side_speed)
+  // chassis.pid_swing_set(ez::LEFT_SWING, 90_deg, 80, 0);
+  // chassis.pid_wait();
+
+  // --- TEST D: RIGHT SWING TURN ---
+  // Keeps the right side locked/controlled while the left side swings the robot -90 degrees.
+  // chassis.pid_swing_set(ez::RIGHT_SWING, -90_deg, 80, 0);
+  // chassis.pid_wait()
 }
