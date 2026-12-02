@@ -28,8 +28,7 @@ void initialize() {
     Auton("Smart Claw Test", smart_claw_test),
     Auton("Left (upper)", auton_left),
     Auton("Right (lower)", auton_right),
-    Auton("60s Skills", auton_60s)
-    )
+    Auton("60s Skills", auton_skills_60s)
   });
 
   // Initialize chassis and auton selector
