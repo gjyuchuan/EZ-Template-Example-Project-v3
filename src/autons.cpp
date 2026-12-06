@@ -1,5 +1,10 @@
 #include "main.h"
+#if ENABLE_LEMLIB
+#include "lemlib/chassis/chassis.hpp"
+#endif
 #include "subsystems.hpp"
+
+#include <cmath>
 /////
 // For installation, upgrading, documentations and tutorials, check out our website!
 // https://ez-robotics.github.io/EZ-Template/
@@ -11,11 +16,12 @@ const int TURN_SPEED = 90;
 const int SWING_SPEED = 90;
 
 void lRight(){
+  //1pin
   pros::Task([]{
     move_claw_b(ClawBAction::Close);
     spin.move(127); //spins the spin motor to get ready to spin the toggle
     toggle.move(127);
-    pros::delay(1100);
+    pros::delay(500);
     toggle.move(0);
     lift.set_brake_mode_all(pros::E_MOTOR_BRAKE_HOLD);
     lift.move(110); //lifts the dr4b  
@@ -33,27 +39,98 @@ void lRight(){
   pros::delay(150);
   pros::Task([]{
     lift.set_brake_mode_all(pros::E_MOTOR_BRAKE_HOLD);
-    lift.move(-70); //lowers the dr4b  
-    pros::delay(500);
+    lift.move(-60); //lowers the dr4b  
+    pros::delay(600);
     lift.move(0);
-    pros::delay(100);
+move_claw_b(ClawBAction::AutonRelease);
     spin.move(-20);
-    move_claw_b(ClawBAction::AutonRelease);
+     pros::delay(100);
+    
     return 0;
   });
   pros::delay(300);
+  //goal pull out
   chassis.pid_turn_set(70, 80, false);
   chassis.pid_wait();
   chassis.pid_drive_set(-15, 100, false, true);
   chassis.pid_wait();
+  //turn to pin
+  chassis.pid_turn_set(30, 80, false);
+   chassis.pid_wait();
+   //drive to 1st cup
+    chassis.pid_drive_set(27, 100, false, true);
+  chassis.pid_wait();
+move_claw_b(ClawBAction::AutonRelease);
+  spin.move(127); //claw spin
+  lift.move(-100); //lowers the dr4b  
+  pros::delay(100); //kill momentum
+  lift.move(0); 
+ chassis.pid_drive_set(15, 40, false, true);
+  chassis.pid_wait();
+  pros::delay(50);
+  move_claw_b(ClawBAction::Close);
+  lift.move(110); //lifts the dr4b  
+    pros::delay(500);
+    lift.move(0);
+   //grab 1st pin
+   //goal drive
+
+   chassis.pid_turn_set(180, 80, false);
+   chassis.pid_wait();
+  chassis.pid_drive_set(22, 100, false, true);
+  chassis.pid_wait();
+
+  //lift down
+  lift.move(-90); //lift the dr4b down
+    pros::delay(500);
+    lift.move(0);
+    move_claw_b(ClawBAction::AutonRelease);
+    spin.move(-20);
+     pros::delay(100);
+
+  //pull out and next
+   chassis.pid_drive_set(-18, 100, false, true);
+  chassis.pid_wait();
+
+  //goal turn
+  chassis.pid_turn_set(135, 80, false);
+   chassis.pid_wait();
+
+   //goal drive
+  chassis.pid_drive_set(23, 100, false, true);
+     lift.move(-100); //lowers the dr4b 
+  chassis.pid_wait();
+  lift.move(0); 
+
+ spin.move(127); //claw spin
+  lift.move(-100); //lowers the dr4b  
+move_claw_b(ClawBAction::AutonRelease);
+  pros::delay(100); //kill momentum
+  lift.move(0); 
+ chassis.pid_drive_set(10, 40, false, true);
+  chassis.pid_wait();
+  move_claw_b(ClawBAction::Close);
+
+    chassis.pid_turn_set(270, 80, false);
+   chassis.pid_wait();
+    lift.move(100); //lowers the dr4b  
+    pros::delay(700);
+    lift.move(0);
+    chassis.pid_drive_set(22, 100, false, true);
+
+
+
+
+
 }
 
 void lLeft(){
+  //1pin
   pros::Task([]{
     move_claw_b(ClawBAction::Close);
     spin.move(127); //spins the spin motor to get ready to spin the toggle
     toggle.move(127);
-    pros::delay(1100);
+    pros::delay(1100);;                    
     toggle.move(0);
     lift.set_brake_mode_all(pros::E_MOTOR_BRAKE_HOLD);
     lift.move(110); //lifts the dr4b  
@@ -84,6 +161,7 @@ void lLeft(){
   chassis.pid_wait();
   chassis.pid_drive_set(-15, 100, false, true);
   chassis.pid_wait();
+
 }
 
 void hRight(){
@@ -204,3 +282,66 @@ void default_constants() {
   chassis.slew_drive_constants_set(7_in, 80);
 }
 
+#if ENABLE_LEMLIB
+void Auto2() {
+  // Stop EZ-Template from commanding the motors while LemLib drives.
+  chassis.drive_mode_set(ez::DISABLE);
+  if (!std::isfinite(chassis.drive_imu_get()) || chassis.imu.is_calibrating()) {
+    pros::lcd::set_text(3, "Auto 2: IMU unavailable");
+    return;
+  }
+
+  // Use the same physical motors, gearing, and IMU configured for EZ-Template.
+  static pros::MotorGroup left_drive({-2, -1}, pros::MotorGears::blue, pros::MotorUnits::degrees);
+  static pros::MotorGroup right_drive({7, 8}, pros::MotorGears::blue, pros::MotorUnits::degrees);
+  constexpr float track_width_inches = 12.0f;  // Replace with measured left-to-right wheel spacing.
+  constexpr float wheel_diameter_inches = 2.75f;
+  constexpr float wheel_rpm = 600.0f / 1.3333333f;
+  static lemlib::Chassis auto_chassis(
+      lemlib::Drivetrain{&left_drive, &right_drive, track_width_inches, wheel_diameter_inches, wheel_rpm, 2},
+      lemlib::ControllerSettings{10, 0, 3, 0, 1, 100, 2, 200, 10},  // Distance PID and exit settings.
+      lemlib::ControllerSettings{2, 0, 10, 0, 3, 100, 7, 200, 0},    // Heading PID and exit settings.
+      lemlib::OdomSensors{nullptr, nullptr, nullptr, nullptr, &chassis.imu});
+
+  // Start LemLib odometry once. EZ-Template already calibrates the shared IMU at startup.
+  static bool odometry_initialized = false;
+  if (!odometry_initialized) {
+    auto_chassis.calibrate(false);
+    odometry_initialized = true;
+  }
+
+  // Start at (0, 0) in inches, facing 0 degrees.
+  auto_chassis.setPose(0, 0, 0);
+
+  // Move to (0, 12) with a 2-second timeout. Passing false waits for the move to finish.
+  auto_chassis.moveToPoint(0, 12, 2000, {.maxSpeed = 55}, false);
+
+  // Drive to the second point, 12 inches to the right of the first.
+  auto_chassis.moveToPoint(12, 12, 2500, {.maxSpeed = 55}, false);
+}
+#endif
+
+void Auto3() {
+  chassis.drive_mode_set(ez::DISABLE);
+  if (!std::isfinite(chassis.drive_imu_get()) || chassis.imu.is_calibrating()) {
+    pros::lcd::set_text(3, "Auto 3: IMU unavailable");
+    return;
+  }
+
+  // Start at the same pose as LemLib's Auto2().
+  const bool odom_was_enabled = chassis.odom_enabled();
+  chassis.odom_enable(true);
+  chassis.odom_xyt_set(0_in, 0_in, 0_deg);
+  chassis.pid_odom_angular_constants_set(5, 0, 50);
+  chassis.pid_odom_drive_exit_condition_set(100_ms, 1_in, 200_ms, 2_in, 300_ms, 500_ms);
+  chassis.pid_odom_turn_exit_condition_set(100_ms, 3_deg, 200_ms, 7_deg, 300_ms, 500_ms);
+
+  // Drive to each waypoint in order, with a speed limit of 55.
+  chassis.pid_odom_ptp_set(ez::united_odom{{0_in, 12_in}, ez::fwd, 55});
+  chassis.pid_wait();
+  chassis.pid_odom_ptp_set(ez::united_odom{{12_in, 12_in}, ez::fwd, 55});
+  chassis.pid_wait();
+
+  chassis.drive_mode_set(ez::DISABLE);
+  chassis.odom_enable(odom_was_enabled);
+}

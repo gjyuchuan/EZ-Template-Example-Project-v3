@@ -16,6 +16,13 @@ WARNFLAGS+=
 EXTRA_CFLAGS=
 EXTRA_CXXFLAGS=
 
+# Set to 1 to include LemLib and its Auto 2 routine.
+ENABLE_LEMLIB:=0
+EXTRA_CXXFLAGS+=-DENABLE_LEMLIB=$(ENABLE_LEMLIB)
+ifeq ($(ENABLE_LEMLIB),0)
+EXCLUDE_LIBRARIES:=$(FWDIR)/LemLib.a
+endif
+
 # Set to 1 to enable hot/cold linking
 USE_PACKAGE:=1
 
@@ -43,3 +50,5 @@ TEMPLATE_FILES=$(INCDIR)/**/*.h $(INCDIR)/**/*.hpp
 ################################################################################
 ########## Nothing below this line should be edited by typical users ###########
 -include ./common.mk
+
+$(BINDIR)/autons.cpp.o $(BINDIR)/main.cpp.o: Makefile
