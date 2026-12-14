@@ -35,7 +35,7 @@ inline pros::Motor clawR(-17);
 enum class ClawBAction {
   Close = -120,
   Open = 127,
-  AutonRelease = 64,
+  AutonRelease = 100,
 };
 
 void move_claw_b(ClawBAction action);

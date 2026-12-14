@@ -287,9 +287,9 @@ void default_constants() {
   chassis.pid_turn_constants_set(1.15, 0.1, 0.1);
   chassis.pid_swing_constants_set(8, 0, 30);
 
-  chassis.pid_turn_exit_condition_set(100_ms, 3_deg, 200_ms, 7_deg, 300_ms, 500_ms);
-  chassis.pid_swing_exit_condition_set(300_ms, 3_deg, 500_ms, 7_deg, 750_ms, 750_ms);
-  chassis.pid_drive_exit_condition_set(30_ms, 1_in, 50_ms, 3_in, 100_ms, 500_ms);
+  chassis.pid_turn_exit_condition_set(20_ms, 3_deg, 100_ms, 7_deg, 100_ms, 500_ms);
+  chassis.pid_swing_exit_condition_set(50_ms, 3_deg, 100_ms, 7_deg, 150_ms, 750_ms);
+  chassis.pid_drive_exit_condition_set(50_ms, 1_in, 100_ms, 3_in, 100_ms, 500_ms);
 
   chassis.slew_drive_constants_set(7_in, 80);
 }
