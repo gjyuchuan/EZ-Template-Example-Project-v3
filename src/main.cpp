@@ -21,6 +21,8 @@ constexpr std::uint32_t up_right_backup_ms = 380;
 constexpr std::uint32_t match_loading_left_backup_ms = 835;
 constexpr std::uint32_t match_loading_right_backup_ms = 815;
 constexpr std::uint32_t l2_short_backup_ms = 300;
+constexpr int l2_release_spin_power = -16;
+constexpr std::uint32_t l2_short_release_delay_ms = clawB_open_pulse_ms + 50;
 std::atomic<std::uint32_t> backup_duration_ms{up_right_backup_ms};
 std::atomic<std::uint32_t> pre_backup_delay_ms{200};
 constexpr std::uint32_t l2_left_forward_cruise_ms = 300;
@@ -206,6 +208,9 @@ void run_up_sequence() {
         pros::delay(startup_delay_ms);
       }
       if (driver_enabled()) {
+        if (turn_degrees == 0) {
+          spin.move(l2_release_spin_power);
+        }
         chassis.drive_mode_set(ez::DISABLE);
         if (use_tracking) {
           // Use the tracking wheel for distance and the IMU to steer straight.
@@ -316,7 +321,7 @@ void initialize() {
   // Autonomous Selector using LLEMU
 
   ez::as::auton_selector.autons_add({
-    Auton("lRight", lRight),
+    Auton("pid_test", pid_test),
     Auton("lLeft", lLeft),
     Auton("hRight", hRight),
     Auton("quadrentTop", hLeft),
@@ -529,7 +534,8 @@ void opcontrol() {
         const auto match_loading_backup_ms =
             left_side ? match_loading_left_backup_ms : match_loading_right_backup_ms;
         backup_duration_ms.store(match_loading_enabled ? match_loading_backup_ms : l2_short_backup_ms);
-        pre_backup_delay_ms.store(match_loading_enabled ? 500 : 0);
+        // Give the claw time to release the pin before starting the backup.
+        pre_backup_delay_ms.store(match_loading_enabled ? 500 : l2_short_release_delay_ms);
       } else {
         forward_duration_ms.store(left_side ? up_left_forward_cruise_ms : up_right_forward_cruise_ms);
         // Pick the Up sensor targets for the side currently selected on the controller.
@@ -583,7 +589,9 @@ void opcontrol() {
     chassis.opcontrol_arcade_standard(ez::SPLIT);
 
     //spin
-    if (l2_held || master.get_digital(pros::E_CONTROLLER_DIGITAL_B)) {
+    if (l2_held) {
+      spin.move(match_loading_enabled ? 0 : l2_release_spin_power);
+    } else if (master.get_digital(pros::E_CONTROLLER_DIGITAL_B)) {
       spin.move(0);
     } else {
       spin.move(64);

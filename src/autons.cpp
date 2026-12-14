@@ -15,6 +15,11 @@ const int DRIVE_SPEED = 110;
 const int TURN_SPEED = 90;
 const int SWING_SPEED = 90;
 
+void pid_test() {
+  chassis.pid_turn_set(90, 90, true);
+  chassis.pid_wait();
+}
+
 void lRight(){
   //1pin
   pros::Task([]{
@@ -32,7 +37,7 @@ void lRight(){
   
   pros::delay(1000);
   spin.move(0);
-  chassis.pid_swing_set(ez::e_swing::LEFT_SWING, 62_deg, 100, 0, false);
+  chassis.pid_swing_set(ez::e_swing::LEFT_SWING, 64_deg, 100, 0, false);
   chassis.pid_wait();
   chassis.pid_drive_set(16, 80, false, true);
   chassis.pid_wait();
@@ -42,42 +47,49 @@ void lRight(){
     lift.move(-60); //lowers the dr4b  
     pros::delay(600);
     lift.move(0);
+    pros::delay(100);
 move_claw_b(ClawBAction::AutonRelease);
-    spin.move(-20);
-     pros::delay(100);
+pros::delay(200);
+    spin.move(0);
+pros::delay(100);
     
     return 0;
   });
   pros::delay(300);
+  lift.move(20); //lowers the dr4b
+  pros::delay(400);
+  lift.move(0);
   //goal pull out
   chassis.pid_turn_set(70, 80, false);
   chassis.pid_wait();
-  chassis.pid_drive_set(-15, 100, false, true);
+  chassis.pid_drive_set(-15, 70, false, true);
   chassis.pid_wait();
   //turn to pin
-  chassis.pid_turn_set(30, 80, false);
+  chassis.pid_turn_set(31, 80, false);
    chassis.pid_wait();
    //drive to 1st cup
     chassis.pid_drive_set(27, 100, false, true);
   chassis.pid_wait();
-move_claw_b(ClawBAction::AutonRelease);
+//move_claw_b(ClawBAction::AutonRelease);
   spin.move(127); //claw spin
   lift.move(-100); //lowers the dr4b  
   pros::delay(100); //kill momentum
   lift.move(0); 
- chassis.pid_drive_set(15, 40, false, true);
-  chassis.pid_wait();
-  pros::delay(50);
+
+chassis.pid_drive_set(19, 40, false, true);
+chassis.pid_wait();
   move_claw_b(ClawBAction::Close);
   lift.move(110); //lifts the dr4b  
     pros::delay(500);
     lift.move(0);
+  chassis.pid_drive_set(9, 80, false, true);
+  chassis.pid_wait();
    //grab 1st pin
    //goal drive
 
    chassis.pid_turn_set(180, 80, false);
    chassis.pid_wait();
-  chassis.pid_drive_set(22, 100, false, true);
+  chassis.pid_drive_set(22.5, 100, false, true);
   chassis.pid_wait();
 
   //lift down
@@ -88,12 +100,12 @@ move_claw_b(ClawBAction::AutonRelease);
     spin.move(-20);
      pros::delay(100);
 
-  //pull out and next
-   chassis.pid_drive_set(-18, 100, false, true);
+  //pull out and nexti
+   chassis.pid_drive_set(-20, 100, false, true);
   chassis.pid_wait();
 
   //goal turn
-  chassis.pid_turn_set(135, 80, false);
+  chassis.pid_turn_set(133, 80, false);
    chassis.pid_wait();
 
    //goal drive
@@ -107,16 +119,16 @@ move_claw_b(ClawBAction::AutonRelease);
 move_claw_b(ClawBAction::AutonRelease);
   pros::delay(100); //kill momentum
   lift.move(0); 
- chassis.pid_drive_set(10, 40, false, true);
+ chassis.pid_drive_set(11, 40, false, true);
   chassis.pid_wait();
   move_claw_b(ClawBAction::Close);
 
-    chassis.pid_turn_set(270, 80, false);
-   chassis.pid_wait();
-    lift.move(100); //lowers the dr4b  
-    pros::delay(700);
-    lift.move(0);
-    chassis.pid_drive_set(22, 100, false, true);
+  //   chassis.pid_turn_set(270, 80, false);
+  //  chassis.pid_wait();
+  //   lift.move(100); //lowers the dr4b
+  //   pros::delay(700);
+  //   lift.move(0);
+  //   chassis.pid_drive_set(22, 100, false, true);
 
 
 
@@ -271,8 +283,8 @@ void hLeft(){
 ///
 void default_constants() {
   chassis.pid_heading_constants_set(3, 0, 20);
-  chassis.pid_drive_constants_set(13, 0, 100);
-  chassis.pid_turn_constants_set(6, 0, 20);
+  chassis.pid_drive_constants_set(25, 0.2,30);
+  chassis.pid_turn_constants_set(1.15, 0.1, 0.1);
   chassis.pid_swing_constants_set(8, 0, 30);
 
   chassis.pid_turn_exit_condition_set(100_ms, 3_deg, 200_ms, 7_deg, 300_ms, 500_ms);
