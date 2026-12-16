@@ -15,6 +15,28 @@ const double SWING_SPEED = 1;
 const double TOGGLE_SPEED = 1;
 const double WAIT_TIME = 1;
 
+void pid_tune_test() {
+  chassis.drive_sensor_reset();
+  chassis.drive_imu_reset();
+
+  // 1. Drive Test (Target: 24.00 in)
+  chassis.pid_drive_set(24_in, 80, true, true);
+  chassis.pid_wait();
+  pros::lcd::print(4, "Drive: %.2f in (Target 24)", chassis.drive_sensor_right());
+  pros::delay(1500);
+
+  // 2. Turn Test (Target: 90.00 deg)
+  chassis.pid_turn_set(90_deg, 80);
+  chassis.pid_wait();
+  pros::lcd::print(5, "Turn:  %.2f deg (Target 90)", chassis.drive_imu_get());
+  pros::delay(1500);
+
+  // 3. Swing Test (Target: 45.00 deg)
+  chassis.pid_swing_set(ez::e_swing::LEFT_SWING, 45_deg, 80);
+  chassis.pid_wait();
+  pros::lcd::print(6, "Swing: %.2f deg (Target 45)", chassis.drive_imu_get());
+}
+
 void lRight(){
   pros::Task([]{
     clawB.move(-64*CLAW_SPEED); //holds pin at start

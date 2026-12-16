@@ -24,6 +24,7 @@ void initialize() {
     Auton("lLeft", lLeft),
     Auton("hRight", hRight),
     Auton("quadrentTop", hLeft),
+    Auton("PID Tune Test\n\nTests 24in drive, 90deg turn, 45deg swing", pid_tune_test),
   });
 
   // Initialize chassis and auton selector
@@ -146,11 +147,21 @@ void opcontrol() {
       pros::delay(300);
     }
 
-    //auton
-    if(master.get_digital(pros::E_CONTROLLER_DIGITAL_Y)){
-      autonomous();
+     // Auton test & PID tuner (automatically disabled at competitions)
+    if (!pros::competition::is_connected()) {
+      //Press Y to run selected auton
+      if(master.get_digital(pros::E_CONTROLLER_DIGITAL_Y)){
+        autonomous();
+        chassis.drive_brake_set(MOTOR_BRAKE_COAST); // Restores normal driving feel after test
+      }
+
+      // Press B to open/close the PID Tuner menu on the Brain screen
+      if (master.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_B)) {
+        chassis.pid_tuner_toggle();
+      }
+      chassis.pid_tuner_iterate(); // Updates Brain screen & reads D-Pad adjustments
     }
-    
+
     // double battery_level = pros::battery::get_capacity();
     // master.print(0, 0, "Batt: %d%%   ", (int)battery_level); 
 
