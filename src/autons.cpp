@@ -52,7 +52,7 @@ void lRight(){
     toggle.move(64*TOGGLE_SPEED); //spins the toggle
     pros::delay(600/TOGGLE_SPEED);
     toggle.move(0);
-    lift.set_brake_modes(pros::E_MOTOR_BRAKE_HOLD); //sets the dr4b to hold position
+    lift.set_brake_mode(pros::E_MOTOR_BRAKE_HOLD); //sets the dr4b to hold position
     lift.move(100*LIFT_SPEED); //lifts the dr4b  
     pros::delay(300/LIFT_SPEED);
     lift.move(0); 
@@ -67,7 +67,7 @@ void lRight(){
   chassis.pid_wait();
   pros::delay(150/WAIT_TIME);
   pros::Task([]{
-    lift.set_brake_modes(pros::E_MOTOR_BRAKE_HOLD); //sets the dr4b to hold position
+    lift.set_brake_mode(pros::E_MOTOR_BRAKE_HOLD); //sets the dr4b to hold position
     lift.move(-32*LIFT_SPEED); //lowers the dr4b  
     pros::delay(200/LIFT_SPEED);
     lift.move(0);
@@ -156,7 +156,7 @@ void lLeft(){
   //   toggle.move(64*TOGGLE_SPEED); //spins the toggle
   //   pros::delay(600/TOGGLE_SPEED);
   //   toggle.move(0);
-  //   lift.set_brake_modes(pros::E_MOTOR_BRAKE_HOLD); //sets the dr4b to hold position
+  //   lift.set_brake_mode(pros::E_MOTOR_BRAKE_HOLD); //sets the dr4b to hold position
   //   lift.move(100*LIFT_SPEED); //lifts the dr4b  
   //   pros::delay(300/LIFT_SPEED);
   //   lift.move(0); 
@@ -249,7 +249,7 @@ void lLeft(){
     toggle.move(127*TOGGLE_SPEED);
     pros::delay(600/TOGGLE_SPEED);
     toggle.move(0);
-    lift.set_brake_modes(pros::E_MOTOR_BRAKE_HOLD);
+    lift.set_brake_mode(pros::E_MOTOR_BRAKE_HOLD);
     lift.move(127*LIFT_SPEED); //lifts the dr4b
     pros::delay(300/LIFT_SPEED);
     lift.move(0);
@@ -264,7 +264,7 @@ void lLeft(){
   chassis.pid_wait();
   pros::delay(150/WAIT_TIME);
   pros::Task([]{
-    lift.set_brake_modes(pros::E_MOTOR_BRAKE_HOLD);
+    lift.set_brake_mode(pros::E_MOTOR_BRAKE_HOLD);
     lift.move(-64*LIFT_SPEED); //lifts the dr4b
     pros::delay(500/LIFT_SPEED);
     lift.move(0);
@@ -289,7 +289,7 @@ void hRight(){
     toggle.move(127*TOGGLE_SPEED);
     pros::delay(1100/TOGGLE_SPEED);
     toggle.move(0);
-    lift.set_brake_modes(pros::E_MOTOR_BRAKE_HOLD);
+    lift.set_brake_mode(pros::E_MOTOR_BRAKE_HOLD);
     lift.move(127*LIFT_SPEED); //lifts the dr4b
     pros::delay(300/WAIT_TIME);
     lift.move(0);
@@ -305,7 +305,7 @@ void hRight(){
   chassis.pid_wait();
   pros::delay(150);
   pros::Task([]{
-    lift.set_brake_modes(pros::E_MOTOR_BRAKE_HOLD);
+    lift.set_brake_mode(pros::E_MOTOR_BRAKE_HOLD);
     lift.move(-70); //lifts the dr4b  
     pros::delay(500);
     lift.move(0);
@@ -328,7 +328,7 @@ void hLeft(){
     toggle.move(127);
     pros::delay(1100);
     toggle.move(0);
-    lift.set_brake_modes(pros::E_MOTOR_BRAKE_HOLD);
+    lift.set_brake_mode(pros::E_MOTOR_BRAKE_HOLD);
     lift.move(110); //lifts the dr4b  
     pros::delay(400);
     lift.move(0);
@@ -343,7 +343,7 @@ void hLeft(){
   chassis.pid_wait();
   pros::delay(150);
   pros::Task([]{
-    lift.set_brake_modes(pros::E_MOTOR_BRAKE_HOLD);
+    lift.set_brake_mode(pros::E_MOTOR_BRAKE_HOLD);
     lift.move(-70); //lifts the dr4b  
     pros::delay(500);
     lift.move(0);
