@@ -35,6 +35,14 @@ void pid_tune_test() {
   chassis.pid_swing_set(ez::e_swing::LEFT_SWING, 45_deg, 80);
   chassis.pid_wait();
   pros::lcd::print(6, "Swing: %.2f deg (Target 45)", chassis.drive_imu_get());
+
+  // 4. Heading Test (Target: 48.00 in straight @ 0.00 deg)
+  // Tip: Nudge the robot mid-drive to watch how fast it corrects back to 0 deg
+  chassis.drive_sensor_reset();
+  chassis.drive_imu_reset();
+  chassis.pid_drive_set(48_in, 80, true, true);
+  chassis.pid_wait();
+  pros::lcd::print(7, "Head:  %.2f deg (Target 0)", chassis.drive_imu_get());
 }
 
 void lRight(){
