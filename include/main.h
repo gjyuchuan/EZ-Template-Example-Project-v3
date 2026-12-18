@@ -34,7 +34,10 @@
  */
 #define PROS_USE_LITERALS
 
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Wdeprecated-enum-enum-conversion"
 #include "api.h"
+#pragma GCC diagnostic pop
 
 /**
  * You should add more #includes here

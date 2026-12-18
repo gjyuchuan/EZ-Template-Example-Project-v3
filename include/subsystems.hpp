@@ -51,3 +51,8 @@ void move_claw_b(ClawBAction action);
 inline pros::MotorGroup lift({12, -20}, pros::MotorGears::blue, pros::MotorUnits::degrees);
 inline pros::MotorGroup spin({18, -17});
 // inline pros::Motor_Group drive({driveRF, driveRB, driveLf, driveLB})
+
+// Declare your helper functions
+void grab();
+void release();
+void flip_toggle();

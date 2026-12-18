@@ -52,3 +52,5 @@ TEMPLATE_FILES=$(INCDIR)/**/*.h $(INCDIR)/**/*.hpp
 -include ./common.mk
 
 $(BINDIR)/autons.cpp.o $(BINDIR)/main.cpp.o: Makefile
+
+LDFLAGS += -Wl,--no-warn-rwx-segments

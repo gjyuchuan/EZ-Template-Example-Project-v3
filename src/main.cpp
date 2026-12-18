@@ -321,15 +321,11 @@ void initialize() {
   // Autonomous Selector using LLEMU
 
   ez::as::auton_selector.autons_add({
-    Auton("lRight", lRight),
+    //Auton("lRight", lRight),
     Auton("pid_test", pid_test),
-    Auton("lLeft", lLeft),
-    Auton("hRight", hRight),
-    Auton("quadrentTop", hLeft),
-#if ENABLE_LEMLIB
-    Auton("Auto 2", Auto2),
-#endif
-    Auton("Auto 3", Auto3),
+    //Auton("lLeft", lLeft),
+    //Auton("hRight", hRight),
+    //Auton("quadrentTop", hLeft),
   });
 
   // Initialize chassis and auton selector
