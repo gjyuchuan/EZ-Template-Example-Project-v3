@@ -32,6 +32,10 @@ inline pros::Motor liftL(12, pros::MotorGears::blue, pros::MotorUnits::degrees);
 //inline pros::Motor liftR(-20, pros::MotorGears::blue, pros::MotorUnits::degrees);
 inline pros::Motor clawL(18);
 inline pros::Motor clawR(-17);
+inline pros::Distance claw_sensor(5);
+inline pros::Distance front_sensor(13);
+inline pros::Distance left_sensor(14);
+//inline pros::Distance right_sensor();
 enum class ClawBAction {
   Close = -120,
   Open = 127,

@@ -321,6 +321,7 @@ void initialize() {
   // Autonomous Selector using LLEMU
 
   ez::as::auton_selector.autons_add({
+    Auton("lRight", lRight),
     Auton("pid_test", pid_test),
     Auton("lLeft", lLeft),
     Auton("hRight", hRight),
