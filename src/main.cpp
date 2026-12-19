@@ -323,7 +323,7 @@ void initialize() {
   ez::as::auton_selector.autons_add({
     Auton("lRight", lRight),
     Auton("pid_test", pid_test),
-    Auton("lLeft", lLeft),
+    //Auton("lLeft", lLeft),
     Auton("hRight", hRight),
     Auton("quadrentTop", hLeft),
 #if ENABLE_LEMLIB
@@ -337,6 +337,8 @@ void initialize() {
   chassis.imu.set_data_rate(IMU_MINIMUM_DATA_RATE);
   ez::as::initialize();
   master.rumble(".");
+
+
 }
 
 
