@@ -4,7 +4,8 @@
       "name": "PROS Project",
       "includePath": [
         "${workspaceFolder}/**",
-        "/Users/leotan/Documents/new/include"
+        "/Users/leotan/Documents/new/include",
+        "/Users/leotan/Documents/leo-slot5/include"
       ],
       "defines": [
         "_DEBUG",
@@ -20,7 +21,7 @@
       ],
       "browse": {
         "path": [
-          "/Users/leotan/Documents/new"
+          "/Users/leotan/Documents/leo-slot5"
         ],
         "limitSymbolsToIncludedHeaders": true,
         "databaseFilename": ""
