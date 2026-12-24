@@ -292,6 +292,7 @@ void opcontrol()
       toggle.move(0);
 
     // 3.0 lift
+    lift.set_brake_mode_all(pros::E_MOTOR_BRAKE_HOLD);
     if (master.get_digital(pros::E_CONTROLLER_DIGITAL_R1))
     {
       lift.move(127); // raise claw
@@ -300,12 +301,12 @@ void opcontrol()
     {
       lift.move(-127); // lower claw
     }
-    else if (pros::E_CONTROLLER_DIGITAL_X)
+    else if (master.get_digital(pros::E_CONTROLLER_DIGITAL_X))
     {
       lift.move(-80); // lower toggle
     }
     else
-      lift.move(0);
+      lift.brake();
     // 4 Claw
 
     //4.1 Open Close Claw

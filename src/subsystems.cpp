@@ -50,10 +50,10 @@ void release_pin(double backup_in, double turn_deg, int delay_ms) {
     chassis.pid_wait();
 
     // 3. Turn (if needed)
-    if (turn_deg != 0) {
+    /*if (turn_deg != 0) {
         chassis.pid_turn_set(turn_deg, 90);
         chassis.pid_wait();
-    } 
+    } */
 }
 
 void flip_toggle() {
