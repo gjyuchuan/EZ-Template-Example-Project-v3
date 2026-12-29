@@ -1,6 +1,5 @@
 #include "main.h"
 #include "subsystems.hpp"
-
 /////
 // For installation, upgrading, documentations, and tutorials, check out our website!
 // https://ez-robotics.github.io/EZ-Template/
@@ -28,8 +27,8 @@ ez::Drive chassis(
 //  - you should get positive values on the encoders going FORWARD and RIGHT
 // - `2.75` is the wheel diameter
 // - `4.0` is the distance from the center of the wheel to the center of the robot
-// ez::tracking_wheel horiz_tracker(8, 2.75, 4.0);  // This tracking wheel is perpendicular to the drive wheels
-// ez::tracking_wheel vert_tracker(9, 2.75, 4.0);   // This tracking wheel is parallel to the drive wheels
+ ez::tracking_wheel horiz_tracker(6, 2.75, 3.5 );  // This tracking wheel is perpendicular to the drive wheels
+ ez::tracking_wheel vert_tracker(10, 2.75, 0.0);   // This tracking wheel is parallel to the drive wheels
 
 /**
  * Runs initialization code. This occurs as soon as the program is started.
@@ -43,6 +42,7 @@ void initialize()
   // ez::ez_template_print();
 
   pros::delay(500); // Stop the user from doing anything while legacy ports configure
+  // Ensure consistent brake modes in both competition auton and opcontrol
 
   // Look at your horizontal tracking wheel and decide if it's in front of the midline of your robot or behind it
   //  - change `back` to `front` if the tracking wheel is in front of the midline
@@ -54,7 +54,7 @@ void initialize()
   // chassis.odom_tracker_left_set(&vert_tracker);
 
   // Configure your chassis controls
-  chassis.opcontrol_curve_buttons_toggle(true);  // Enables modifying the controller curve with buttons on the joysticks
+  chassis.opcontrol_curve_buttons_toggle(false);  // Enables modifying the controller curve with buttons on the joysticks
   chassis.opcontrol_drive_activebrake_set(0.0);  // Sets the active brake kP. We recommend ~2.  0 will disable.
   chassis.opcontrol_curve_default_set(0.0, 0.0); // Defaults for curve. If using tank, only the first parameter is used. (Comment this line out if you have an SD card!)
 
@@ -67,7 +67,10 @@ void initialize()
 
   // Autonomous Selector using LLEMU
   ez::as::auton_selector.autons_add({
-      {"15R", AutonR15},
+      {"15R", Auton_15R},
+      {"15L", Auton_15L},
+      {"60R", Auton_60R},
+      {"60L", Auton_60L},
       {"Drive\n\nDrive forward and come back", drive_example},
       {"Turn\n\nTurn 3 times.", turn_example},
       {"Drive and Turn\n\nDrive forward, turn, come back", drive_and_turn},
@@ -127,11 +130,13 @@ void competition_initialize()
  */
 void autonomous()
 {
+  clawB.move(ClawBAction::Close);
   chassis.pid_targets_reset();               // Resets PID targets to 0
   chassis.drive_imu_reset();                 // Reset gyro position to 0
   chassis.drive_sensor_reset();              // Reset drive sensors to 0
   chassis.odom_xyt_set(0_in, 0_in, 0_deg);   // Set the current position, you can start at a specific position with this
   chassis.drive_brake_set(MOTOR_BRAKE_HOLD); // Set motors to hold.  This helps autonomous consistency
+  lift.set_brake_mode_all(pros::E_MOTOR_BRAKE_HOLD);
 
   /*
   Odometry and Pure Pursuit are not magic
@@ -233,7 +238,8 @@ void ez_template_extras()
 
     // Trigger the selected autonomous routine
     // if (master.get_digital(DIGITAL_B) && master.get_digital(DIGITAL_DOWN)) {
-    if (master.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_Y) && !chassis.pid_tuner_enabled())
+    //if (master.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_Y) && !chassis.pid_tuner_enabled())
+    if (master.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_Y))
     {
       pros::motor_brake_mode_e_t preference = chassis.drive_brake_get();
       autonomous();
@@ -319,16 +325,15 @@ void opcontrol()
       clawB.move(ClawBAction::Close); 
     }
 
-    if (master.get_digital(pros::E_CONTROLLER_DIGITAL_L2))
+    /*if (master.get_digital(pros::E_CONTROLLER_DIGITAL_L2))
     {
-      spin.move(-25);
     }
     else
     {
       spin.move(64);
-    }
+    }*/
     //4.2 Release Pin
-    if (master.get_digital(pros::E_CONTROLLER_DIGITAL_L2)){
+    if (master.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_L2)){
       release_pin();
     }
     // if ()
@@ -336,15 +341,15 @@ void opcontrol()
     // 5.0 Autonomous
     // refer to ez_template_extras (press y)
     //6.0 Testing
-    if (master.get_digital(pros::E_CONTROLLER_DIGITAL_DOWN)){
+    /*if (master.get_digital(pros::E_CONTROLLER_DIGITAL_DOWN)){
       grab_pin();
     }
     if  (master.get_digital(pros::E_CONTROLLER_DIGITAL_LEFT)){
       lift_pin(1);
     }
     if (master.get_digital(pros::E_CONTROLLER_DIGITAL_RIGHT)){
-      goal_drive();
-    }
+      goal_drive()
+  }*/
     pros::delay(ez::util::DELAY_TIME); // This is used for timer calculations!  Keep this ez::util::DELAY_TIME
   }
 }

@@ -39,15 +39,15 @@ void grab_pin(bool auto_drive, int detect_mm, int max_time_ms) {
     pros::delay(20);
 }
 
-void release_pin(double backup_in, double turn_deg, int delay_ms) {
+void release_pin(int delay_ms) {
     // 1. Open claw / wait to release pin
     clawB.move(ClawBAction::Open); 
-    spin.move(-25);
     pros::delay(delay_ms);
 
     // 2. Back up
-    chassis.pid_drive_set(-backup_in, 110);
-    chassis.pid_wait();
+    chassis.drive_set(-90, -90);
+    pros::delay(300);
+    chassis.drive_set(0, 0);
 
     // 3. Turn (if needed)
     /*if (turn_deg != 0) {
@@ -58,7 +58,9 @@ void release_pin(double backup_in, double turn_deg, int delay_ms) {
 
 void flip_toggle() {
    toggle.move(127);
-   pros::delay(500);
+   lift.move(-80);
+   pros::delay(600);
+   toggle.move(0);
 }
 
 
@@ -79,31 +81,60 @@ void goal_drive(int stop_distance_mm, int max_time_ms) {
 void lift_pin(int level) { //casework for auton
     switch (level) {
         case 1: //lift to base
-            lift.move (127);
-            pros::delay(10);
-            lift.move (0);
+            lift.move(110); 
+            pros::delay(300);
+            lift.move(0);
             break;
         case 2:
-            lift.move (127);
-            pros::delay(20);
+            lift.move (110);
+            pros::delay(400);
             lift.move(0);
             break;
         case 3:
-            lift.move (127);
-            pros::delay(30);
+            lift.move (110);
+            pros::delay(500);
             lift.move(0);
             break;
         case 4:
-            lift.move (127);
-            pros::delay(40);
+            lift.move (110);
+            pros::delay(600);
             lift.move(0);
             break;
         case 5:
-        lift.move (127);
-            pros::delay(50);
+        lift.move (110);
+            pros::delay(700);
             lift.move(0);
             break;
     }
     
 }
-
+void lower_pin(int level) { //casework for auton
+    switch (level) {
+        case 1: //lower to goal
+            lift.move(-110); 
+            pros::delay(280);
+            lift.move(0);
+            break;
+        case 2:
+            lift.move (-110);
+            pros::delay(380);
+            lift.move(0);
+            break;
+        case 3:
+            lift.move (-110);
+            pros::delay(480);
+            lift.move(0);
+            break;
+        case 4:
+            lift.move (-110);
+            pros::delay(580);
+            lift.move(0);
+            break;
+        case 5:
+        lift.move (-110);
+            pros::delay(680);
+            lift.move(0);
+            break;
+    }
+    
+}

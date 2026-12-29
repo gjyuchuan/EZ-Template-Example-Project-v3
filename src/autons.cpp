@@ -19,11 +19,20 @@ void default_constants() {
   chassis.pid_turn_constants_set(1.15, 0.1, 0.1);
   chassis.pid_swing_constants_set(8, 0, 30);
 
-  chassis.pid_turn_exit_condition_set(20_ms, 3_deg, 100_ms, 7_deg, 100_ms, 500_ms);
+  //chassis.pid_turn_exit_condition_set(20_ms, 3_deg, 100_ms, 7_deg, 100_ms, 500_ms);
+  chassis.pid_turn_exit_condition_set(90_ms, 3_deg, 250_ms, 7_deg, 500_ms, 500_ms);
   chassis.pid_swing_exit_condition_set(50_ms, 3_deg, 100_ms, 7_deg, 150_ms, 750_ms);
   chassis.pid_drive_exit_condition_set(50_ms, 1_in, 100_ms, 3_in, 100_ms, 500_ms);
 
   chassis.slew_drive_constants_set(7_in, 80);
+
+
+  // odom pids
+  chassis.pid_odom_angular_constants_set(6.5, 0.0, 52.5);    // Angular control for odom motions
+  chassis.pid_odom_boomerang_constants_set(5.8, 0.0, 32.5);  // Angular control for boomerang motions
+  chassis.odom_boomerang_distance_set(16_in);  // This sets the maximum distance away from target that the carrot point can be
+  chassis.pid_odom_turn_exit_condition_set(90_ms, 3_deg, 250_ms, 7_deg, 500_ms, 750_ms);
+  chassis.pid_odom_drive_exit_condition_set(90_ms, 1_in, 250_ms, 3_in, 500_ms, 750_ms);
 }
   // P, I, D, and Start I
   /*chassis.pid_drive_constants_set(20.0, 0.0, 100.0);         // Fwd/rev constants, used for odom and non odom motions
@@ -60,12 +69,6 @@ void default_constants() {
 }*/
 
 
-///
-// Auton 15 Second
-///
-void AutonR15(){
-  flip_toggle();
-}
 
 ///
 // Drive Example
@@ -393,5 +396,228 @@ void measure_offsets() {
 }
 
 // . . .
-// Make your own autonomous functions here!
+/// Auton
 // . . .
+void Auton_15R() { //I used (-x -y)
+  /*chassis.pid_turn_set(45_deg, 127);
+  chassis.pid_wait();
+  chassis.pid_drive_set(34, 127);
+  lift_pin(1);
+  chassis.pid_wait();*/
+  // 1 Score starting 
+   //1.1 Set starting coordinates (x, y in inches, theta in degrees)
+  //default drive train speeds
+  constexpr int DRIVE_SPEED = 90;
+  chassis.odom_xyt_set(-72_in, -9.6_in, 90_deg);
+  flip_toggle();
+
+
+  // 1.2 Drive forward to (-60, -9.6) inches
+  chassis.pid_odom_set({{-54_in, -9.6_in}, fwd, DRIVE_SPEED});
+  chassis.pid_wait();
+  //chassis.pid_turn_set(90_deg, 90); //now facing down
+
+  // 1.3  Drive forward to the goal
+  chassis.pid_odom_set({{-54_in, -30.7_in}, fwd, DRIVE_SPEED});
+  lift_pin(1);
+  chassis.pid_wait();
+
+  //1.4 Lower Pin and Score
+  lower_pin(1);
+  release_pin();
+  
+  //2.0 Score 1st cup-pin
+  //2.1 Grab the first pin
+  /*chassis.pid_turn_set(45_deg, 90);
+  chassis.pid_wait();
+  chassis.pid_odom_set({{-24_in, -24_in}, fwd, 110});
+  chassis.pid_wait();
+  grab_pin();
+  
+  //2.2 drive to the goal
+  chassis.pid_turn_set(180_deg, 90);
+  chassis.pid_odom_set({{-48_in, -24_in}, fwd, 110});
+  lift_pin(2);
+  chassis.pid_wait();
+  //2.3 score
+  lower_pin(2);
+  release_pin();
+   
+  //3.0 
+  //3,1 grab the pin
+  chassis.pid_turn_set(80_deg, 90);
+  chassis.pid_wait();
+  chassis.pid_odom_set({{-48_in, -48_in}, fwd, 110});
+  chassis.pid_wait();
+  grab_pin();
+  //3.2 go to the goal
+  chassis.pid_turn_set(135_deg, 90);
+  chassis.pid_wait();
+  chassis.pid_odom_set({{-48_in, -24_in}, fwd, 110
+  
+  });
+  chassis.pid_wait();
+  //3.3 Score
+  lower_pin(3);
+  release_pin();*/
+}
+
+
+void Auton_15L() { //I used (-x, y)
+  /*chassis.pid_turn_set(45_deg, 127);
+  chassis.pid_wait();
+  chassis.pid_drive_set(34, 127);
+  lift_pin(1);
+  chassis.pid_wait();*/
+  // 1 Score starting 
+   //1.1 Set starting coordinates (x, y in inches, theta in degrees)
+  //default drive train speeds
+  constexpr int DRIVE_SPEED = 90;
+  constexpr int TURN_SPEED = 90;
+  chassis.odom_xyt_set(-72_in, 9.6_in, 90_deg);
+  flip_toggle();
+
+
+  // 1.2 Drive forward to (-60, -9.6) inches
+  chassis.pid_odom_set({{-56_in, 9.6_in}, fwd, 90});
+  chassis.pid_wait();
+  //chassis.pid_turn_set(90_deg, 90); //now facing down
+
+  // 1.3  Drive forward to the goal
+  chassis.pid_odom_set({{-56_in, 29.2_in}, fwd, 90});
+  lift_pin(1);
+  chassis.pid_wait();
+
+  //1.4 Lower Pin and Score
+  lower_pin(1);
+  release_pin();
+}
+void Auton_60R() {
+  // 1 Score starting 
+   //1.1 Set starting coordinates (x, y in inches, theta in degrees)
+  //default drive train speeds
+  constexpr int DRIVE_SPEED = 90;
+  chassis.odom_xyt_set(-72_in, -9.6_in, 90_deg);
+  flip_toggle();
+
+  // 1.2 Drive forward to (-60, -9.6) inches
+  chassis.pid_odom_set({{-54_in, -9.6_in}, fwd, DRIVE_SPEED});
+  chassis.pid_wait();
+  //chassis.pid_turn_set(90_deg, 90); //now facing down
+
+  // 1.3  Drive forward to the goal
+  chassis.pid_odom_set({{-54_in, -30.7_in}, fwd, DRIVE_SPEED});
+  lift_pin(1);
+  chassis.pid_wait();
+
+  //1.4 Lower Pin and Score
+  lower_pin(1);
+  release_pin();
+  
+  //2.0 Score 1st cup-pin
+  //2.1 Grab the first pin
+  chassis.pid_turn_set(45_deg, 90);
+  chassis.pid_wait();
+  chassis.pid_odom_set({{-24_in, -24_in}, fwd, DRIVE_SPEED});
+  chassis.pid_wait();
+  grab_pin();
+  
+  //2.2 drive to the goal
+  chassis.pid_turn_set(180_deg, 90);
+  chassis.pid_odom_set({{-48_in, -24_in}, fwd, DRIVE_SPEED});
+  lift_pin(2);
+  chassis.pid_wait();
+  //2.3 score
+  lower_pin(2);
+  release_pin();
+   
+  //3.0 
+  //3,1 grab the pin
+  chassis.pid_turn_set(80_deg, 90);
+  chassis.pid_wait();
+  chassis.pid_odom_set({{-48_in, -48_in}, fwd, DRIVE_SPEED});
+  chassis.pid_wait();
+  grab_pin();
+  //3.2 go to the goal
+  chassis.pid_turn_set(135_deg, 90);
+  chassis.pid_wait();
+  chassis.pid_odom_set({{-48_in, -24_in}, fwd, DRIVE_SPEED});
+  chassis.pid_wait();
+  //3.3 Score
+  lower_pin(3);
+  release_pin();
+
+  //4.0 Match Loading Time ;)
+
+  //4.1 Score Match Load 1  1-4 (x-y = goal-#ofpins)
+  chassis.pid_odom_set({{-70_in, -72_in}, fwd, DRIVE_SPEED}); //drives to match load
+  chassis.pid_wait();
+  chassis.pid_odom_set({{-48_in, -24_in}, fwd, DRIVE_SPEED}); 
+  lift_pin(4);
+  chassis.pid_wait();
+  lower_pin(4);
+  release_pin();
+
+  //4.2 Score Match Load 2  1-5
+  chassis.pid_odom_set({{-70_in, -72_in}, fwd, DRIVE_SPEED});
+  chassis.pid_wait();
+  chassis.pid_odom_set({{-48_in, -24_in}, fwd, DRIVE_SPEED});
+  lift_pin(5);
+  chassis.pid_wait();
+  lower_pin(5);
+  release_pin();
+
+  //4.3 Score Match Load 3  2-1
+  chassis.pid_odom_set({{-70_in, -72_in}, fwd, DRIVE_SPEED}); 
+  chassis.pid_wait();
+  chassis.pid_odom_set({{-24_in, -48_in}, fwd, DRIVE_SPEED}); //new goal due to lift limitations
+  lift_pin(1);
+  chassis.pid_wait();
+  lower_pin(1);
+  release_pin(); 
+
+  //4.4 Score Match Load 4  2-2
+  chassis.pid_odom_set({{-70_in, -72_in}, fwd, DRIVE_SPEED});
+  chassis.pid_wait();
+  chassis.pid_odom_set({{-24_in, -48_in}, fwd, DRIVE_SPEED}); 
+  lift_pin(2);
+  chassis.pid_wait();
+  lower_pin(2);
+  release_pin();
+
+  //4.5 Score Match Load 5 2-3
+  chassis.pid_odom_set({{-70_in, -72_in}, fwd, DRIVE_SPEED});
+  chassis.pid_wait();
+  chassis.pid_odom_set({{-24_in, -48_in}, fwd, DRIVE_SPEED}); 
+  lift_pin(3);
+  chassis.pid_wait();
+  lower_pin(3);
+  release_pin();
+
+  //4.6 Score Match Load 6 2-4
+  chassis.pid_odom_set({{-70_in, -72_in}, fwd, DRIVE_SPEED});
+  chassis.pid_wait();
+  chassis.pid_odom_set({{-24_in, -48_in}, fwd, DRIVE_SPEED});
+  lift_pin(4);
+  chassis.pid_wait();
+  lower_pin(4);
+  release_pin(); 
+
+  //5.0 Finish the game
+  chassis.pid_odom_set({{-70_in, -72_in}, fwd, DRIVE_SPEED});
+  chassis.pid_wait();
+  chassis.pid_odom_set({{-72_in, 0_in, -90_deg}, fwd, DRIVE_SPEED});
+  flip_toggle();
+  chassis.pid_odom_set({{0_in, 0_in,}, fwd, DRIVE_SPEED}); //drives to middle goal
+  lift_pin(2); //lift and release pin(2) due to middle goal being slightly higher.
+  chassis.pid_wait();
+  lower_pin(2);
+  release_pin;
+
+
+
+
+
+}
+void Auton_60L() {
+}
