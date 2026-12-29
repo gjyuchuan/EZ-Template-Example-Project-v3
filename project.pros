@@ -1,7 +1,7 @@
 {
   "py/object": "pros.conductor.project.Project",
   "py/state": {
-    "project_name": "82777vKevin\\",
+    "project_name": "82777vJL",
     "target": "v5",
     "templates": {
       "EZ-Template": {
@@ -460,7 +460,7 @@
       }
     },
     "upload_options": {
-      "slot": 7
+      "slot": 3
     },
     "use_early_access": false
   }
